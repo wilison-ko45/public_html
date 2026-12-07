@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>쿠팡 배송기사 이탈 예측과 리텐션 전략 — 30초 Motion Effect</title>
+<style>
+:root{--n:#0a1a3a;--r:#e63946;--b:#5b9bf0;--l:#1d3a78}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050d20;color:#fff;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;padding:16px;display:flex;justify-content:center}
+.app{width:min(100%,1100px)}
+#stage{position:relative;aspect-ratio:16/9;container-type:inline-size;background:radial-gradient(ellipse at 75% 15%,#1d3f84,var(--n) 62%);overflow:hidden;border-radius:10px;box-shadow:0 10px 40px #000a}
+.sc{position:absolute;inset:0;display:none;padding:3.5cqw 5cqw 9cqw;flex-direction:column;justify-content:center;gap:1.6cqw}
+.sc.on{display:flex;animation:fi .6s both}.sc.fo{animation:fo .5s both}
+@keyframes fi{from{opacity:0}to{opacity:1}}@keyframes fo{to{opacity:0}}
+.r{opacity:0;transform:translateY(2cqw);animation:up .7s forwards;animation-delay:var(--d,0s)}
+@keyframes up{to{opacity:1;transform:none}}
+.pz *{animation-play-state:paused!important}
+h1{font-size:3.6cqw;line-height:1.25}h2{font-size:3.1cqw;line-height:1.3}
+p,li{font-size:1.9cqw;line-height:1.5;list-style:none}.sm{font-size:1.35cqw;color:#a9bde6}
+.red{color:var(--r)}.blue{color:var(--b)}b.cnt{font-weight:800}
+.row{display:flex;align-items:center;gap:3cqw}.col{display:flex;flex-direction:column;gap:1.4cqw}
+.bg{position:absolute;left:0;bottom:6cqw;width:100%;height:30%;opacity:.55}
+.truck{animation:drive 5s linear forwards}@keyframes drive{from{transform:translateX(-22px)}to{transform:translateX(175px)}}
+.gw{position:relative;width:26cqw;height:26cqw;flex:none}.gw svg{width:100%;height:100%;filter:drop-shadow(0 0 1.2cqw #e6394688)}
+.gw div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:5.6cqw;font-weight:800}
+.gw span{font-size:1.4cqw;font-weight:400;color:#a9bde6}
+.tag{display:inline-block;background:#e639462e;border:1px solid var(--r);color:#ff9aa2;padding:.4cqw 1.2cqw;border-radius:2cqw;font-size:1.5cqw}
+.lg{display:flex;gap:2cqw;font-size:1.4cqw;color:#a9bde6}.lg i{display:inline-block;width:1.2cqw;height:.6cqw;border-radius:.3cqw;margin-right:.5cqw}
+.br{display:grid;grid-template-columns:13cqw 1fr 14cqw;align-items:center;gap:1.5cqw;font-size:1.7cqw}
+.bars{display:flex;flex-direction:column;gap:.5cqw}.bars div{height:1cqw;background:#ffffff14;border-radius:1cqw;overflow:hidden}
+.bars i{display:block;height:100%;width:0;border-radius:1cqw;animation:gr .9s forwards;animation-delay:var(--d)}
+@keyframes gr{to{width:var(--w)}}
+.dots{display:grid;grid-template-columns:repeat(30,1fr);gap:.45cqw;width:44cqw;flex:none}
+.dot{aspect-ratio:1;border-radius:50%;background:#2d5199}.dot.h{animation:hot .4s forwards;animation-delay:var(--d)}
+@keyframes hot{to{background:var(--r);transform:scale(1.6);box-shadow:0 0 .8cqw var(--r)}}
+.st{background:#ffffff0f;border-left:.4cqw solid var(--r);padding:.8cqw 1.6cqw;border-radius:.6cqw}.st b{font-size:3.6cqw}.st small{display:block}
+.flow{display:flex;align-items:center;gap:1cqw;flex-wrap:wrap}.flow span.s{background:var(--l);padding:.8cqw 1.5cqw;border-radius:.8cqw;font-size:1.7cqw;font-weight:700}
+.flow span.a{color:var(--r);font-size:2cqw}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5cqw}
+.cd{background:linear-gradient(145deg,#1b3a7c,#10265a);border-top:.35cqw solid var(--r);border-radius:.9cqw;padding:1.3cqw;box-shadow:0 1cqw 2cqw #0007,inset 0 .1cqw #fff3}
+.cd h3{font-size:1.8cqw;margin-bottom:.5cqw}.cd p{font-size:1.45cqw}
+.tl{display:grid;grid-template-columns:1fr 3fr 2fr;gap:.4cqw;font-size:1.35cqw;text-align:center}.tl div{background:#ffffff1a;padding:.5cqw;border-radius:.5cqw}.tl div:nth-child(2){background:#e639463a}
+.big{display:flex;gap:4cqw;align-items:flex-end}.big b{font-size:8cqw;line-height:1}.big div{border-bottom:.4cqw solid var(--r);padding-bottom:1cqw}
+#sub{position:absolute;left:50%;bottom:2cqw;transform:translateX(-50%);width:84%;text-align:center;background:#000b;padding:.8cqw 1.5cqw;border-radius:.7cqw;font-size:1.7cqw;line-height:1.4;z-index:3}
+#ov{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:#050d2099}
+#ov button{font-size:2.4cqw;padding:1.2cqw 3.5cqw;border:0;border-radius:5cqw;background:var(--r);color:#fff;cursor:pointer;font-weight:700}
+#bar{height:8px;background:#ffffff1f;border-radius:4px;margin-top:12px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b),var(--r))}
+.tm{display:flex;justify-content:space-between;font-size:12px;color:#8fa4d4;margin-top:4px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+button.c{background:#12285a;border:1px solid #2d4a90;color:#fff;padding:8px 14px;border-radius:6px;cursor:pointer;font-size:14px}
+button.c:hover{background:#1b3a7c}button.c.on{background:var(--r);border-color:var(--r)}
+.sp{flex:1}input[type=range]{width:110px;accent-color:var(--r)}
+#pn{margin-top:12px;background:#0d1f48;border-radius:8px;padding:14px 16px;font-size:14px;line-height:1.6}
+#pn h4{color:#ff9aa2;margin-bottom:4px}#pn q{display:block;margin-top:6px;color:#cfdcff;quotes:none}
+.ft{margin-top:8px;font-size:12px;color:#7f93c2}
+</style></head><body><div class="app">
+<div id="stage" class="pz">
+
+<section class="sc" id="s0">
+<svg class="bg" viewBox="0 0 160 40" preserveAspectRatio="xMidYMax slice"><g fill="#16346e"><rect x="5" y="14" width="95" height="26"/><path d="M5 14l47-9 48 9z"/></g><g fill="#0a1a3a"><rect x="14" y="25" width="15" height="15"/><rect x="36" y="25" width="15" height="15"/><rect x="58" y="25" width="15" height="15"/><rect x="80" y="25" width="15" height="15"/></g><g class="truck"><rect x="0" y="30" width="16" height="8" fill="#e63946"/><rect x="16" y="32" width="7" height="6" fill="#b92d38"/><circle cx="5" cy="38.5" r="2" fill="#fff"/><circle cx="19" cy="38.5" r="2" fill="#fff"/></g></svg>
+<div class="row" style="position:relative">
+<div class="col" style="flex:1">
+<p class="sm r" style="--d:.2s">20212328 박장우 | 한림대학교</p>
+<h1 class="r" style="--d:.4s">쿠팡 배송기사<br>이탈 예측과 리텐션 전략</h1>
+<h2 class="r red" style="--d:1.2s">월급을 올리면 기사가 남을까?</h2>
+<p class="sm r" style="--d:2s">3,000명 가상 데이터 분석</p></div>
+<div class="gw r" style="--d:1.4s"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#1d3a78" stroke-width="8"/><circle id="g0" cx="50" cy="50" r="45" fill="none" stroke="#e63946" stroke-width="8" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="282.7" transform="rotate(-90 50 50)"/></svg>
+<div><b class="cnt" data-to="27.5" data-dec="1" data-suf="%" data-d="1.4" data-dur="2.4" data-g="g0">0%</b><span>6개월 내 이탈률</span></div></div>
+</div></section>
+
+<section class="sc" id="s1">
+<h2 class="r" style="--d:.1s">소득보다 <span class="red">근무환경·관리 격차</span></h2>
+<div class="lg r" style="--d:.3s"><span><i style="background:var(--b)"></i>재직자</span><span><i style="background:var(--r)"></i>이탈자</span></div>
+<div class="col" id="rows"></div>
+<p class="r" style="--d:3.6s"><span class="tag">월 소득 3.2만 원 차이 · 통계적으로 유의하지 않음 (p=0.140)</span></p>
+</section>
+
+<section class="sc" id="s2">
+<div class="row">
+<div class="col"><div class="dots" id="dots"></div><p class="sm r" style="--d:.2s">● 10명 · 3,000명 중 위험 상위 10% = 300명</p></div>
+<div class="col" style="flex:1">
+<h2 class="r" style="--d:.2s">AI 위험 상위 10%<br><span class="red">300명</span></h2>
+<div class="st r" style="--d:1.4s"><small class="sm">실제 이탈률</small><b class="red cnt" data-to="65.3" data-dec="1" data-suf="%" data-d="1.4" data-dur="1.6">0%</b></div>
+<div class="st r" style="--d:2s"><small class="sm">위탁 기사 비중</small><b class="cnt" data-to="80" data-dec="0" data-suf="%" data-d="2" data-dur="1.4">0%</b></div>
+<p class="sm r" style="--d:2.8s">나머지 2,700명 이탈률 <span class="blue cnt" data-to="23.3" data-dec="1" data-suf="%" data-d="2.8" data-dur="1">0%</span></p>
+</div></div></section>
+
+<section class="sc" id="s3">
+<h2 class="r" style="--d:.1s">면담에서 끝내지 않는다.<br><span class="red">48시간 안에 조치한다.</span></h2>
+<div class="flow r" style="--d:.9s"><span class="s">위험 선별</span><span class="a">▶</span><span class="s">처방형 면담</span><span class="a">▶</span><span class="s">48시간 내 조치</span><span class="a">▶</span><span class="s">사후 추적</span></div>
+<div class="cards">
+<div class="cd r" style="--d:2.2s"><h3>① 처방형 면담</h3><p>경로·휴무 조정까지 연결</p></div>
+<div class="cd r" style="--d:3.4s"><h3>② 신입 90일 그린존</h3><p>주 2일 이상 휴무 · 4/8/12주 면담</p></div>
+<div class="cd r" style="--d:4.6s"><h3>③ 위탁 고난이도 가산</h3><p>가산 단가 · 부상 시 저난도 전환</p></div></div>
+<div class="tl r" style="--d:6s"><div>1~2개월 준비</div><div>3~8개월 파일럿</div><div>9~12개월 확대</div></div>
+</section>
+
+<section class="sc" id="s4">
+<p class="sm r" style="--d:.1s">패키지 C · 고위험군 300명 · 6개월 직접 비용 기준</p>
+<div class="big r" style="--d:.4s">
+<div><small class="sm">이탈 방지 예상</small><br><b class="cnt" data-to="39.8" data-dec="1" data-suf="명" data-d=".4" data-dur="2">0명</b></div>
+<div><small class="sm">ROI</small><br><b class="red cnt" data-to="6.3" data-dec="1" data-pre="−" data-suf="%" data-d=".6" data-dur="1.8">0%</b></div></div>
+<p class="r" style="--d:2s">손익분기점 근접 · 비교안 중 가장 많은 인원 방어 추정</p>
+<h2 class="r" style="--d:3.2s">예측을 <span class="red">실행</span>으로. 면담을 <span class="red">변화</span>로.</h2>
+<p class="sm r" style="--d:4.4s">※ 3,000명 가상 데이터 기반 시뮬레이션·추정치 (비용 가정 포함, 파일럿 검증 필요)</p>
+</section>
+
+<div id="sub"></div>
+<div id="ov"><button id="ovb">▶ 시작</button></div>
+</div>
+
+<div id="bar"><i></i></div><div class="tm"><span id="tc">0.0s</span><span id="tt">30s</span></div>
+<div class="ctl" id="scn"></div>
+<div class="ctl">
+<button class="c" id="bp">▶ 시작</button><button class="c" id="bz">⏸ 일시정지</button><button class="c" id="br">↺ 재시작</button><button class="c" id="be">■ 종료</button>
+<span class="sp"></span><button class="c" id="bm">🔊</button><input type="range" id="vl" min="0" max="100" value="70" aria-label="음량">
+</div>
+<div id="pn"><h4></h4><span id="ds"></span><q id="nq"></q></div>
+<p class="ft">※ 교육용 가상 데이터 기반이며 실제 쿠팡 내부 자료가 아닙니다. 내레이션은 브라우저 음성 합성을 사용하며, BGM은 스크립트의 BGM_URL에 음원 주소를 넣어 교체할 수 있습니다(비어 있으면 내장 잔잔한 배경음 사용).</p>
+</div>
+<script>
+const BGM_URL=""; // 라이선스 확인된 음원 URL을 넣으면 교체됩니다
+const RATE=1.1; // 내레이션 속도(1.0=기본). 값을 올리면 빨라집니다
+let B=[0,5,11,16,24,30],TOT=30;
+const TT=["문제 제기","이탈 원인","고위험군","해결책","기대 효과"];
+const N=["월급을 올리면 기사가 남을까요? 배송기사의 6개월 내 이탈률은 27.5%입니다.",
+"이탈은 낮은 만족도와 과로, 휴식 부족, 부상, 관리자 소통 격차와 관련됩니다. 월 소득 차이는 유의하지 않았습니다.",
+"AI가 선별한 위험 상위 10%, 300명의 실제 이탈률은 65.3%입니다. 80%는 위탁 기사입니다.",
+"고위험군을 선별해 48시간 안에 조치하고, 신입은 그린존으로 보호하며, 위탁 기사에게는 고난도 가산을 적용합니다.",
+"패키지 C는 약 39.8명의 이탈 방지가 예상됩니다. 예측을 실행으로, 면담을 변화로 연결해야 합니다."];
+const D=["물류센터 배경에서 질문과 전체 이탈률 27.5% 원형 게이지가 채워집니다.",
+"재직자·이탈자의 만족도, 근무시간, 휴무, 면담, 부상 차이를 막대로 비교하고 월 소득의 비유의성을 표기합니다.",
+"3,000명(점 1개=10명) 중 위험 상위 300명이 레드로 강조되고 이탈률·위탁 비중이 표시됩니다.",
+"위험 선별→면담→48시간 조치→추적 흐름과 3대 과제, 1~2/3~8/9~12개월 로드맵을 보여줍니다.",
+"패키지 C의 방지 인원 39.8명과 ROI −6.3%를 함께 표시하고 가상 데이터·추정치임을 안내합니다."];
+// 내레이션 길이에 맞춰 장면 길이 산정 (속도 고정 RATE)
+(()=>{let a=0;B=[0];N.forEach(n=>{a+=Math.max(5,Math.ceil(n.replace(/[\s.,%]/g,'').length/(4.6*RATE)+1.2));B.push(a)});TOT=a})();
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage'),sc=$$('.sc');
+// 장면 2 막대
+[["직무 만족도","점",3.69,3.13,5],["일평균 근무","시간",9.8,10.1,12],["주당 휴무","일",2.0,1.8,3],["관리자 면담(6개월)","회",2.4,1.7,3],["부상(12개월)","건",0.36,0.64,0.8]].forEach((r,i)=>{
+ const d=.6+i*.55,e=document.createElement('div');e.className='br r';e.style.setProperty('--d',d+'s');
+ e.innerHTML=`<span>${r[0]}</span><div class="bars"><div><i style="--w:${r[2]/r[4]*100}%;--d:${d+.2}s;background:var(--b)"></i></div><div><i style="--w:${r[3]/r[4]*100}%;--d:${d+.5}s;background:var(--r)"></i></div></div><span>${r[2]} → <b class="red">${r[3]}</b>${r[1]}</span>`;
+ $('#rows').appendChild(e)});
+// 장면 3 점
+for(let i=0;i<300;i++){const s=document.createElement('span');s.className='dot'+(i<30?' h':'');if(i<30)s.style.setProperty('--d',(1+i*.04)+'s');$('#dots').appendChild(s)}
+// 상태
+let t=0,playing=false,cur=-1,last=0,ended=false,muted=false,vol=.7;
+// 장면 버튼
+TT.forEach((n,i)=>{const b=document.createElement('button');b.className='c';b.textContent='SCENE 0'+(i+1);b.title=n;b.onclick=()=>go(B[i]);$('#scn').appendChild(b)});
+const sb=$$('#scn .c');
+const idx=x=>{let i=0;while(i<4&&x>=B[i+1])i++;return i};
+// 음향
+const bgm=(()=>{let ac,mg,au;
+ function init(){if(BGM_URL){au=new Audio(BGM_URL);au.loop=true}else{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();mg=ac.createGain();mg.connect(ac.destination);[110,164.8,220,277.2].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=i%2?'triangle':'sine';o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(mg);o.start()})}}
+ function apply(){const v=muted?0:vol;if(au)au.volume=v*.35;if(mg)mg.gain.value=v*.5}
+ return{apply,on(){if(!au&&!ac)init();apply();if(au)au.play().catch(()=>{});else if(ac)ac.resume()},off(){if(au)au.pause();else if(ac)ac.suspend()}}})();
+function voice(){const v=speechSynthesis.getVoices().filter(x=>/^ko/i.test(x.lang));return v.find(x=>!/female|yuna|sun-?hi|heami|seoyeon/i.test(x.name))||v[0]}
+let spk=false,tok=0,tmr;
+function speak(i){tok++;const my=tok;clearTimeout(tmr);if(!('speechSynthesis' in window)){spk=false;return}
+ speechSynthesis.cancel();spk=true;
+ const u=new SpeechSynthesisUtterance(N[i]);u.lang='ko-KR';const v=voice();if(v)u.voice=v;u.rate=RATE;u.pitch=.85;u.volume=muted?0:vol;
+ const done=()=>{if(my===tok)spk=false};u.onend=done;u.onerror=done;
+ tmr=setTimeout(done,(B[i+1]-B[i])*1000+4000);
+ setTimeout(()=>{if(my===tok){speechSynthesis.resume();speechSynthesis.speak(u)}},150)}
+// 제어
+function show(i){cur=i;sc.forEach(e=>e.classList.remove('on','fo'));void stage.offsetWidth;sc[i].classList.add('on');
+ $('#sub').textContent=N[i];$('#pn h4').textContent=`SCENE 0${i+1} · ${TT[i]} (${B[i]}~${B[i+1]}초)`;$('#ds').textContent=D[i];$('#nq').textContent='내레이션: “'+N[i]+'”';
+ sb.forEach((b,k)=>b.classList.toggle('on',k===i))}
+function go(x){tok++;spk=false;t=x;ended=false;cur=-1;if('speechSynthesis' in window)speechSynthesis.cancel()}
+function play(){if(ended||t>=TOT)go(0);if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}playing=true;ended=false;stage.classList.remove('pz');$('#ov').style.display='none';bgm.on();cur=-1;$('#bp').textContent='▶ 재생 중'}
+function pause(){playing=false;tok++;spk=false;stage.classList.add('pz');if('speechSynthesis' in window)speechSynthesis.cancel();bgm.off();$('#bp').textContent='▶ 계속'}
+function fin(){playing=false;ended=true;bgm.off();$('#bp').textContent='▶ 다시 시작'}
+$('#bp').onclick=$('#ovb').onclick=()=>{if(!playing)play()};
+$('#bz').onclick=()=>{if(playing)pause()};
+$('#br').onclick=()=>{go(0);play()};
+$('#be').onclick=()=>{tok++;spk=false;if('speechSynthesis' in window)speechSynthesis.cancel();bgm.off();t=TOT;cur=-1;stage.classList.remove('pz');$('#ov').style.display='none';fin()};
+$('#vl').oninput=e=>{vol=e.target.value/100;muted=vol===0;upd()};
+$('#bm').onclick=()=>{muted=!muted;upd()};
+function upd(){bgm.apply();$('#bm').textContent=muted?'🔇':'🔊'}
+// 루프
+const ease=p=>1-Math.pow(1-p,3);
+function tick(n){
+ const dt=(n-last)/1000;last=n;
+ if(playing){const i0=idx(t);let nt=t+dt;if(spk&&nt>B[i0+1])nt=B[i0+1]-.001;t=Math.min(TOT,nt)}
+ const i=idx(t);
+ if(i!==cur){show(i);if(playing)speak(i)}
+ const ts=t-B[i];
+ if(i<4&&playing)sc[i].classList.toggle('fo',!spk&&B[i+1]-t<.5);
+ $$('.sc.on .cnt').forEach(e=>{const p=Math.min(1,Math.max(0,(ts-e.dataset.d)/e.dataset.dur)),v=e.dataset.to*ease(p);
+  e.textContent=(e.dataset.pre||'')+v.toFixed(+e.dataset.dec)+e.dataset.suf;
+  if(e.dataset.g)$('#'+e.dataset.g).style.strokeDashoffset=282.7*(1-v/100)});
+ $('#bar i').style.width=t/TOT*100+'%';$('#tc').textContent=t.toFixed(1)+'s';
+ if(playing&&t>=TOT)fin();
+ requestAnimationFrame(tick)}
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+$('#tt').textContent=Math.round(TOT)+'s';
+requestAnimationFrame(n=>{last=n;tick(n)});
+</script></body></html>
