@@ -167,13 +167,35 @@ function show(i){cur=i;sc.forEach(e=>e.classList.remove('on','fo'));void stage.o
  $('#sub').textContent=N[i];$('#pn h4').textContent=`SCENE 0${i+1} · ${TT[i]} (${B[i]}~${B[i+1]}초)`;$('#ds').textContent=D[i];$('#nq').textContent='내레이션: “'+N[i]+'”';
  sb.forEach((b,k)=>b.classList.toggle('on',k===i))}
 function go(x){tok++;spk=false;t=x;ended=false;cur=-1;if('speechSynthesis' in window)speechSynthesis.cancel()}
-function play(){if(ended||t>=TOT)go(0);if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}playing=true;ended=false;stage.classList.remove('pz');$('#ov').style.display='none';bgm.on();cur=-1;$('#bp').textContent='▶ 재생 중'}
-function pause(){playing=false;tok++;spk=false;stage.classList.add('pz');if('speechSynthesis' in window)speechSynthesis.cancel();bgm.off();$('#bp').textContent='▶ 계속'}
-function fin(){playing=false;ended=true;bgm.off();$('#bp').textContent='▶ 다시 시작'}
+function emitMotion(type){
+ if(window.parent&&window.parent!==window){
+  const targetOrigin=window.location.origin&&window.location.origin!=='null'?window.location.origin:'*';
+  window.parent.postMessage({type},targetOrigin);
+ }
+}
+function resetMotion(){
+ tok++;spk=false;clearTimeout(tmr);
+ if('speechSynthesis' in window)speechSynthesis.cancel();
+ bgm.off();playing=false;ended=false;t=0;cur=-1;
+ stage.classList.add('pz');
+ sc.forEach(e=>e.classList.remove('on','fo'));
+ $('#ov').style.display='flex';
+ $('#bp').textContent='▶ 시작';
+ $('#bar i').style.width='0%';$('#tc').textContent='0.0s';
+ show(0);
+}
+window.addEventListener('message',event=>{
+ if(event.source!==window.parent)return;
+ if(window.location.origin!=='null'&&event.origin!==window.location.origin)return;
+ if(event.data&&event.data.type==='motion:reset')resetMotion();
+});
+function play(){if(ended||t>=TOT)go(0);if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}playing=true;ended=false;stage.classList.remove('pz');$('#ov').style.display='none';bgm.on();cur=-1;$('#bp').textContent='▶ 재생 중';emitMotion('motion:start')}
+function pause(){playing=false;tok++;spk=false;stage.classList.add('pz');if('speechSynthesis' in window)speechSynthesis.cancel();bgm.off();$('#bp').textContent='▶ 계속';emitMotion('motion:pause')}
+function fin(reason='end'){playing=false;ended=true;bgm.off();$('#bp').textContent='▶ 다시 시작';emitMotion(reason==='stop'?'motion:stop':'motion:end')}
 $('#bp').onclick=$('#ovb').onclick=()=>{if(!playing)play()};
 $('#bz').onclick=()=>{if(playing)pause()};
 $('#br').onclick=()=>{go(0);play()};
-$('#be').onclick=()=>{tok++;spk=false;if('speechSynthesis' in window)speechSynthesis.cancel();bgm.off();t=TOT;cur=-1;stage.classList.remove('pz');$('#ov').style.display='none';fin()};
+$('#be').onclick=()=>{tok++;spk=false;if('speechSynthesis' in window)speechSynthesis.cancel();bgm.off();t=TOT;cur=-1;stage.classList.remove('pz');$('#ov').style.display='none';fin('stop')};
 $('#vl').oninput=e=>{vol=e.target.value/100;muted=vol===0;upd()};
 $('#bm').onclick=()=>{muted=!muted;upd()};
 function upd(){bgm.apply();$('#bm').textContent=muted?'🔇':'🔊'}
